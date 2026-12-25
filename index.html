@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The 7 Levels of Intelligence — Interactive Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal browser-inspired top navigation bar -->
+    <header class="topbar" role="banner">
+      <div class="topbar-left">
+        <div class="nav-arrows" role="group" aria-label="Level navigation">
+          <button id="btn-prev" class="icon-btn" type="button" title="Previous level (←)" aria-label="Previous level">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M9.75 3.5L5.25 8L9.75 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="btn-next" class="icon-btn" type="button" title="Next level (→)" aria-label="Next level">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6.25 3.5L10.75 8L6.25 12.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="btn-restart" class="icon-btn" type="button" title="Restart at Level 1 (R)" aria-label="Restart at Level 1">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.75 8A4.75 4.75 0 1 1 11.36 4.64L13 6.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M13 3.25V6.25H10" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <button id="btn-breadcrumb" class="breadcrumb-btn" type="button" title="View all 7 levels (O)">
+          <span id="crumb-domain" class="crumb-domain">7intelligence.guide</span>
+          <span class="crumb-sep" aria-hidden="true">/</span>
+          <span id="crumb-stage" class="crumb-stage">01-collector</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-overview" class="text-pill" type="button" title="Levels overview (O)" aria-expanded="false" aria-controls="overview-overlay">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.35" stroke-dasharray="2.6 2.1"/>
+            <circle cx="8" cy="2.5" r="1.15" fill="currentColor"/>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button id="btn-chat" class="chat-pill" type="button" title="Ask the guide (C)" aria-expanded="false" aria-controls="chat-popover">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 2.25C4.55 2.25 1.75 4.62 1.75 7.55C1.75 8.85 2.3 10.04 3.22 10.97L2.65 13.45L5.29 12.31C6.13 12.66 7.04 12.85 8 12.85C11.45 12.85 14.25 10.48 14.25 7.55C14.25 4.62 11.45 2.25 8 2.25Z" fill="currentColor"/>
+          </svg>
+          <span>Chat</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main calm editorial viewport inspired by theme.png -->
+    <main class="stage-viewport" id="main-content">
+      <article class="editorial-column" aria-live="polite" aria-atomic="true">
+        <!-- Animated pixel-art presenter + live level mini-scene -->
+        <div class="scene-block">
+          <div class="speech-wrap" id="speech-wrap">
+            <div class="speech-bubble" id="speech-bubble" role="status">
+              <span id="speech-text"></span><span class="speech-caret" id="speech-caret" aria-hidden="true"></span>
+            </div>
+            <span class="speech-tail" aria-hidden="true"></span>
+          </div>
+
+          <button class="canvas-trigger" id="canvas-trigger" type="button" title="Click the guide to say hi or toggle a tip" aria-label="Animated presenter illustrating the current level of intelligence">
+            <canvas id="stage-canvas" width="444" height="168"></canvas>
+          </button>
+        </div>
+
+        <!-- Editorial copy populated from 7intelligence.json -->
+        <div class="copy-block" id="copy-block">
+          <h1 class="stage-title" id="stage-title">The Collector</h1>
+          <p class="stage-subtitle" id="stage-subtitle">Level 01 of 07 · Gathering Information</p>
+
+          <p class="stage-description" id="stage-description">
+            Gathers facts, quotes, trivia, and information without necessarily connecting or applying them.
+          </p>
+
+          <p class="stage-note" id="stage-note" hidden></p>
+
+          <p class="stage-example" id="stage-example">
+            <span id="stage-example-label" class="example-label">Example —</span>
+            <span id="stage-example-text">Saving dozens of articles, quotes, and statistics about productivity without stopping to understand why they work or using them.</span>
+          </p>
+        </div>
+
+        <!-- Subtle progression scrubber & quiet playback controls -->
+        <nav class="cycle-controls" aria-label="7 levels of intelligence">
+          <div class="stepper-row">
+            <ol class="step-dots" id="step-dots" role="tablist" aria-label="Levels 1 to 7"></ol>
+            <button id="btn-loop-indicator" class="loop-badge" type="button" title="View all 7 levels from Collector to Wisdom" aria-label="Open overview of all 7 levels">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.4 2"/>
+                <path d="M8 5.2V8L9.9 9.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="control-actions">
+            <button id="btn-autoplay" class="quiet-btn" type="button" aria-pressed="false" title="Auto-play guided tour (Space)">
+              <svg id="icon-play" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                <path d="M3 2L10 6L3 10V2Z" fill="currentColor"/>
+              </svg>
+              <svg id="icon-pause" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true" hidden>
+                <rect x="2.5" y="2" width="2.5" height="8" rx="0.6" fill="currentColor"/>
+                <rect x="7" y="2" width="2.5" height="8" rx="0.6" fill="currentColor"/>
+              </svg>
+              <span id="autoplay-label">Auto-play</span>
+            </button>
+
+            <button id="btn-voice" class="quiet-btn" type="button" aria-pressed="false" title="Toggle spoken narration">
+              <svg id="icon-voice-off" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2.5 6.2H5.2L8.7 3.3V12.7L5.2 9.8H2.5V6.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M11 6L14 10M14 6L11 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <svg id="icon-voice-on" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden>
+                <path d="M2.5 6.2H5.2L8.7 3.3V12.7L5.2 9.8H2.5V6.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M11 5.6C12 6.6 12 9.4 11 10.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                <path d="M12.9 3.9C14.7 5.7 14.7 10.3 12.9 12.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <span id="voice-label">Voice</span>
+            </button>
+          </div>
+        </nav>
+      </article>
+    </main>
+
+    <!-- Full 7-level Progression Overview overlay -->
+    <section id="overview-overlay" class="overview-overlay" role="dialog" aria-modal="true" aria-labelledby="overview-title" hidden>
+      <div class="overview-inner">
+        <div class="overview-header">
+          <div>
+            <h2 id="overview-title" class="overview-title">The 7 Levels of Intelligence</h2>
+            <p id="overview-subtitle" class="overview-subtitle">From gathering raw facts to combining knowledge, humility, and judgment in real life.</p>
+          </div>
+          <button id="btn-close-overview" class="icon-btn close-btn" type="button" aria-label="Close overview (Esc)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="overview-grid">
+          <div class="cycle-diagram-wrap">
+            <svg id="cycle-svg" class="cycle-svg" viewBox="0 0 430 364" role="img" aria-label="Progression arc of the 7 levels of intelligence from Collector to Wisdom"></svg>
+          </div>
+
+          <ol id="overview-list" class="overview-list"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal floating Chat helper popover -->
+    <aside id="chat-popover" class="chat-popover" role="dialog" aria-label="Ask the guide" hidden>
+      <div class="chat-header">
+        <div class="chat-identity">
+          <canvas id="chat-avatar" class="chat-avatar" width="28" height="28" aria-hidden="true"></canvas>
+          <div>
+            <div id="chat-name" class="chat-name">Intelligence Guide</div>
+            <div id="chat-status" class="chat-status">Explains all 7 levels</div>
+          </div>
+        </div>
+        <button id="btn-close-chat" class="icon-btn" type="button" aria-label="Close chat">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 4L12 12M12 4L4 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chat-messages"></div>
+
+      <div class="chat-chips" id="chat-chips" aria-label="Suggested questions"></div>
+
+      <form class="chat-form" id="chat-form">
+        <input id="chat-input" class="chat-input" type="text" placeholder="Ask about a level…" autocomplete="off" aria-label="Ask a question about the 7 levels of intelligence">
+        <button class="chat-send" type="submit" aria-label="Send message">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 12.5V3.5M8 3.5L4.25 7.25M8 3.5L11.75 7.25" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
